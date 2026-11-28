@@ -377,6 +377,9 @@ jobs:
           df -h / | tail -1
           echo "build $((SECONDS - t0))" >> "$RUNNER_TEMP/timings.txt"
 
+      - name: Check dense line ids
+        run: python -X utf8 "$TOOLS_DIR/check_dense_ids.py" "$WORK/raw.db"
+
       - name: Compress DB
         run: |
           set -euo pipefail

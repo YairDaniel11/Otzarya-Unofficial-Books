@@ -26,7 +26,6 @@ OFFICIAL_DB = r'C:\ProgramData\otzaria\books\seforim.db'
 BOOK_EXTS = {'.txt'}  # בניסוי: טקסט בלבד (PDF/DOCX דורשים filePath)
 ORDER_FILE = 'סדר.txt'  # קובץ סדר אופציונלי בכל תיקייה (לא נכנס ל-DB כספר)
 LIBRARY_ID = 'otzarya-unofficial-books'
-ROW_STRIDE = 1 << 20  # שורות/רשומות תוכן-עניינים לספר: מזהה = bookId*ROW_STRIDE + מונה, בלי תלות בספרים אחרים
 
 
 def read_order_file(path):
@@ -325,13 +324,24 @@ def main():
         return d[name]
 
     book_ids, stats, toc_written = {}, defaultdict(int), set()
+    # מזהי שורות ורשומות תוכן-עניינים: צפופים 1..N ועולים. המזהה פנימי בלבד (מיקום יציב של שורה: bookId + lineIndex).
+    # הטווחים נקבעים לפי סדר bookId (ולא סדר התצוגה), כך שספר חדש (bookId חדש) נכנס בסוף ולא מזיז את הקיימים:
+    # העדכון השבועי הוא דלתא בינארית של הקובץ, ומזהים שזזים באמצע היו מנפחים אותה.
+    sizes = {}
+    for path in files:
+        t = os.path.splitext(os.path.basename(path))[0]
+        ls = read_lines(path)
+        sizes[book_id_alloc.get(t)] = (len(ls), sum(1 for c in ls if HEADING.match(c)))
+    line_start, toc_start, nl, nt = {}, {}, 1, 1
+    for b in sorted(sizes):
+        line_start[b], toc_start[b] = nl, nt
+        nl += sizes[b][0]
+        nt += sizes[b][1]
     for order, path in enumerate(files, 1):
         title = os.path.splitext(os.path.basename(path))[0]
         rel = os.path.relpath(os.path.dirname(path), root).split(os.sep)
         cid = cat_id(rel)
         lines = read_lines(path)
-        if len(lines) >= ROW_STRIDE:
-            raise SystemExit(f'ספר ארוך מדי למזהים יציבים: {title}')
         bid = book_id_alloc.get(title)
         db.execute(
             'INSERT INTO book(id,categoryId,sourceId,title,orderIndex,totalLines) VALUES (?,?,?,?,?,?)',
@@ -346,13 +356,11 @@ def main():
         else:
             stats['no_dorot'] += 1
 
-        toc_texts, stack, line_ids = {}, [], []
-        entries = []  # (entry_id, line_index)
+        toc_texts, stack, n_entries = {}, [], 0
         cur_entry = None
         for i, content in enumerate(lines):
-            lid = bid * ROW_STRIDE + i + 1
+            lid = line_start[bid] + i
             db.execute('INSERT INTO line(id,bookId,lineIndex,content) VALUES (?,?,?,?)', (lid, bid, i, content))
-            line_ids.append(lid)
             m = HEADING.match(content)
             if m:
                 level = int(m.group(1)) - 1
@@ -367,11 +375,11 @@ def main():
                 while stack and stack[-1][1] >= level:
                     stack.pop()
                 parent = stack[-1][0] if stack else None
-                cur_entry = bid * ROW_STRIDE + len(entries) + 1
+                cur_entry = toc_start[bid] + n_entries
+                n_entries += 1
                 db.execute('INSERT INTO tocEntry(id,bookId,parentId,textId,level,lineId) VALUES (?,?,?,?,?,?)',
                            (cur_entry, bid, parent, tid, level, lid))
                 stack.append((cur_entry, level))
-                entries.append(cur_entry)
             if cur_entry is not None:
                 db.execute('UPDATE line SET tocEntryId=? WHERE id=?', (cur_entry, lid))
                 db.execute('INSERT INTO line_toc VALUES (?,?)', (lid, cur_entry))
