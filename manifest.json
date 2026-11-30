@@ -17,7 +17,7 @@
     "parent": "",
     "size": "65.9 MB",
     "depth": 0,
-    "hash": "64e1eab875b7ed6fe20aaf84f842bbe6"
+    "hash": "8a6d462262db56e0b3c602f279b1e99e"
   },
   {
     "name": "חסידות",
@@ -27,7 +27,7 @@
     "parent": "",
     "size": "40.4 MB",
     "depth": 0,
-    "hash": "828935c4e1167f253cee244ec002c09f"
+    "hash": "f4d43ed7cebf7648177459e4ad555301"
   },
   {
     "name": "מדרש",
@@ -47,7 +47,7 @@
     "parent": "",
     "size": "10.6 MB",
     "depth": 0,
-    "hash": "9757751b1600bea71132f4eb2739ee96"
+    "hash": "5095fc2633ba4379ccf35967f4aa220b"
   },
   {
     "name": "משנה",
@@ -57,7 +57,7 @@
     "parent": "",
     "size": "40.3 MB",
     "depth": 0,
-    "hash": "bee9e7b8ce2f2e034711235a7e68e3ca"
+    "hash": "e7af0c1d905b53f117cd65a2315634cd"
   },
   {
     "name": "סדר התפילה",
@@ -77,7 +77,7 @@
     "parent": "",
     "size": "59.8 MB",
     "depth": 0,
-    "hash": "3ce477118f58bc6dfa2f2d0e622197bb"
+    "hash": "8d6e862162f0913c97d93964916709d4"
   },
   {
     "name": "ספרי מוסר",
@@ -97,7 +97,7 @@
     "parent": "",
     "size": "48.5 MB",
     "depth": 0,
-    "hash": "3e8566de66fed4ea1114c92463926927"
+    "hash": "b6dfeb4a27a20c2a99a0cdb1a968ca1c"
   },
   {
     "name": "קבצי קישורים וסדר הדורות",
@@ -117,7 +117,7 @@
     "parent": "",
     "size": "56.6 MB",
     "depth": 0,
-    "hash": "ae5ef49bbb4006813d9aba55c65143dc"
+    "hash": "b995f6431f723625ea56ba880af5776b"
   },
   {
     "name": "תלמוד בבלי",
@@ -127,7 +127,7 @@
     "parent": "",
     "size": "925.7 MB",
     "depth": 0,
-    "hash": "1da3136806b9a89d2a524610ccc07b13"
+    "hash": "b42cf398de68db537200cb86b4dcb605"
   },
   {
     "name": "תלמוד ירושלמי",
@@ -147,7 +147,7 @@
     "parent": "",
     "size": "53.5 MB",
     "depth": 0,
-    "hash": "a35de679b41ca6058051423cf4db2a90"
+    "hash": "5799b94956b82227fd358e746a6a9d12"
   },
   {
     "name": "יוסף בן מתתיהו",
@@ -187,7 +187,7 @@
     "parent": "הלכה",
     "size": "28.2 MB",
     "depth": 1,
-    "hash": "a8cd6431858826d318fe57ad2a901f37"
+    "hash": "c5ca69a51f1679b199694b3047f17aa8"
   },
   {
     "name": "מפרשים",
@@ -227,7 +227,7 @@
     "parent": "הלכה",
     "size": "7.4 MB",
     "depth": 1,
-    "hash": "376257a313c2175544f18d6bdcbfa6b2"
+    "hash": "0de48df1fd0b8313fc89070ea894ffac"
   },
   {
     "name": "שולחן ערוך",
@@ -237,7 +237,7 @@
     "parent": "הלכה",
     "size": "17.3 MB",
     "depth": 1,
-    "hash": "bcde1ee9e02a3eb5941d52cab0c258b6"
+    "hash": "82776afb0b0eba6e7f668a9929a32ad4"
   },
   {
     "name": "איזביצה",
@@ -257,7 +257,7 @@
     "parent": "חסידות",
     "size": "3.2 MB",
     "depth": 1,
-    "hash": "e981d2eac779a4a2e49cdbec174d36ba"
+    "hash": "93c5278a04ddc7c6d93f32b94897ef70"
   },
   {
     "name": "כתבי הרצ״א שפירא (הבני יששכר)",
@@ -327,7 +327,7 @@
     "parent": "חסידות",
     "size": "7.8 MB",
     "depth": 1,
-    "hash": "cfdbb436dd254e731a77bbba6fbe0f39"
+    "hash": "73dd5234f8b3df9ef12bad58674586f4"
   },
   {
     "name": "ספרי קאמארנא",
@@ -387,7 +387,7 @@
     "parent": "מחשבת ישראל",
     "size": "2.3 MB",
     "depth": 1,
-    "hash": "fd1072c41fbc054a2d0496ad5440fab8"
+    "hash": "b49f6a212f0d202fe91dbaa8a0e1f4f1"
   },
   {
     "name": "מחברי זמננו",
@@ -397,7 +397,7 @@
     "parent": "משנה",
     "size": "38.1 MB",
     "depth": 1,
-    "hash": "0bf0734cb3b4bd66d985d3381c1a2151"
+    "hash": "1efb0aa9f60d1c6b256dc1313b8ff043"
   },
   {
     "name": "מפרשים",
@@ -457,7 +457,7 @@
     "parent": "ספרות עזר",
     "size": "50.6 MB",
     "depth": 1,
-    "hash": "71fa53d4a07a2fbb6df7b3612d36dfd9"
+    "hash": "bb1b85da3fbe65f5975157eee16dd724"
   },
   {
     "name": "ביבליוגרפיה",
@@ -517,7 +517,7 @@
     "parent": "ספרות עזר",
     "size": "1.2 MB",
     "depth": 1,
-    "hash": "f27fcb549364446c94417a1303b12531"
+    "hash": "a14509db909df4d2a86d1b9b20a2cdd7"
   },
   {
     "name": "אחרונים",
@@ -597,7 +597,7 @@
     "parent": "קבלה",
     "size": "4.3 MB",
     "depth": 1,
-    "hash": "9bd55a43727c5ac25e29e7033cca62b2"
+    "hash": "3650bead78e6cebfbdb11ab7510ec3fd"
   },
   {
     "name": "כתבי רבי אברהם אבולעפיא",
@@ -637,7 +637,7 @@
     "parent": "קבלה",
     "size": "8.4 MB",
     "depth": 1,
-    "hash": "b48895518add488d8f370a502017aaf2"
+    "hash": "55f904f29ee3d2647b88c55844e9c077"
   },
   {
     "name": "ספר הזוהר + מפרשי הזוהר",
@@ -717,7 +717,7 @@
     "parent": "שו״ת",
     "size": "17.7 MB",
     "depth": 1,
-    "hash": "815ae79ea22fd0d37a616d49f6aad326"
+    "hash": "f82d67116c971472dc5e2f6ccf2817af"
   },
   {
     "name": "גאונים",
@@ -727,7 +727,7 @@
     "parent": "שו״ת",
     "size": "3.1 MB",
     "depth": 1,
-    "hash": "6bfd121eaef3c7b6e62986c27ac9f1bf"
+    "hash": "b297360ee9d7cafd2292d944a4124411"
   },
   {
     "name": "מחברי זמננו",
@@ -737,7 +737,7 @@
     "parent": "שו״ת",
     "size": "27.0 MB",
     "depth": 1,
-    "hash": "77d8ee58130cca59342262138e153f20"
+    "hash": "cf57e5216a4dee30543c493a92853b71"
   },
   {
     "name": "ראשונים",
@@ -757,7 +757,7 @@
     "parent": "תלמוד בבלי",
     "size": "49.1 MB",
     "depth": 1,
-    "hash": "9a5d08e90abf7f2af681eab9d10651ff"
+    "hash": "34dbb707816f240350c9a50a86b3d7cf"
   },
   {
     "name": "כללי הש״ס",
@@ -777,7 +777,7 @@
     "parent": "תלמוד בבלי",
     "size": "82.4 MB",
     "depth": 1,
-    "hash": "d6b7131d648f6e9ba869e8de2fcb2d59"
+    "hash": "410abdb5e727cdb8f674e9cac33ca686"
   },
   {
     "name": "מערכות ועניינים",
@@ -807,7 +807,7 @@
     "parent": "תלמוד בבלי",
     "size": "302.3 MB",
     "depth": 1,
-    "hash": "dc01b99b54ce7884ab3e7eab634541e3"
+    "hash": "bb22deac7e4a3ab4b5dfdfd42d544ac6"
   },
   {
     "name": "שס וגשל",
@@ -837,7 +837,7 @@
     "parent": "תנ״ך",
     "size": "21.2 MB",
     "depth": 1,
-    "hash": "153f70aa3a8ea5c9f4f5833ab634f426"
+    "hash": "cdcb326154a8a119aa64fe057687d451"
   },
   {
     "name": "דרשות ודרושים",
@@ -1067,7 +1067,7 @@
     "parent": "הלכה/שולחן ערוך",
     "size": "17.3 MB",
     "depth": 2,
-    "hash": "bedf481c689429c48449e3bb3eb9e9dd"
+    "hash": "ec3b7ec6e662d8da60fca6b635f976d6"
   },
   {
     "name": "כתבי רבי שמחה בונים מפשיסחא",
@@ -1157,7 +1157,7 @@
     "parent": "משנה/מחברי זמננו",
     "size": "14.8 MB",
     "depth": 2,
-    "hash": "0ef5d28073fe5974e7f5308cae40c7e0"
+    "hash": "ca2b03cd891643437bc30f42d83f6dfc"
   },
   {
     "name": "אהלי טהרות",
@@ -1167,7 +1167,7 @@
     "parent": "משנה/מחברי זמננו",
     "size": "22.8 MB",
     "depth": 2,
-    "hash": "b7e2e8ca1a0b07cda3f2933a2ad12d84"
+    "hash": "131960a10fe0534feacce9450170a838"
   },
   {
     "name": "links",
@@ -1197,7 +1197,7 @@
     "parent": "ספרות עזר/אנציקלופדיות",
     "size": "46.9 MB",
     "depth": 2,
-    "hash": "4269fcb91703472b381162b7f1a6dc8a"
+    "hash": "c07f6041f565f5c61c9e1bd608b6402a"
   },
   {
     "name": "סגולות ורפואות",
@@ -1767,7 +1767,7 @@
     "parent": "שו״ת/גאונים",
     "size": "2.5 MB",
     "depth": 2,
-    "hash": "f33dc2c6e1f24bbb3017d8db9b59dff8"
+    "hash": "3101eefdb58dcabc252dcb8ffaf2e376"
   },
   {
     "name": "אגרות משה",
@@ -1777,7 +1777,7 @@
     "parent": "שו״ת/מחברי זמננו",
     "size": "3.5 MB",
     "depth": 2,
-    "hash": "8f9a94c952a3e0bd2e8970bafcc87a3c"
+    "hash": "a6601e2799a5dccb9575a73fd9041467"
   },
   {
     "name": "יביע אומר",
@@ -2177,7 +2177,7 @@
     "parent": "תלמוד בבלי/מחברי זמננו",
     "size": "8.4 MB",
     "depth": 2,
-    "hash": "3bc58e8b06d9c1ed34bee71121bbdc16"
+    "hash": "6cfeb59c56691566d624fcbf0f83646d"
   },
   {
     "name": "אמרות אברהם - הגאון ר' אברהם זיסקינד",
@@ -2187,7 +2187,7 @@
     "parent": "תלמוד בבלי/מחברי זמננו",
     "size": "23.4 MB",
     "depth": 2,
-    "hash": "d74c9c35aa1dbbf1d54b4cc0daf6b31a"
+    "hash": "079440b16b3d11e8df4c1511e5eb42c2"
   },
   {
     "name": "חידושי הגרי״ד ענינים",
@@ -2387,7 +2387,7 @@
     "parent": "תלמוד בבלי/ראשונים",
     "size": "191.7 MB",
     "depth": 2,
-    "hash": "74653da0fa1c678d682d393a1457fbce"
+    "hash": "148a24cabe27ad992ef9da094827496e"
   },
   {
     "name": "קובץ מפרשים",
@@ -2397,7 +2397,7 @@
     "parent": "תלמוד בבלי/ראשונים",
     "size": "84.2 MB",
     "depth": 2,
-    "hash": "469a207afd89abd8eaf35d3fe5ab0399"
+    "hash": "0b72e07daa393be928f007f25681fba5"
   },
   {
     "name": "קונטרס הראיות לריא״ז",
@@ -2437,7 +2437,7 @@
     "parent": "תלמוד בבלי/ראשונים",
     "size": "1.5 MB",
     "depth": 2,
-    "hash": "1943fc832afba48bca7b3fdb07e0ebf0"
+    "hash": "249981a9a3ba2b7ca151cbe2e5cee7ac"
   },
   {
     "name": "רבינו יהונתן מלוניל על הרי״ף",
@@ -2997,7 +2997,7 @@
     "parent": "ספרות עזר/אנציקלופדיות/אנציקלופדיה תלמודית",
     "size": "22.2 MB",
     "depth": 3,
-    "hash": "143d754f58f98d7f95389dc13310f2dc"
+    "hash": "3733f30a0c49c38c8885562a19153a4c"
   },
   {
     "name": "סדר נשים",
@@ -3097,7 +3097,7 @@
     "parent": "תלמוד בבלי/מחברי זמננו/אמרות אברהם - הגאון ר' אברהם זיסקינד",
     "size": "7.3 MB",
     "depth": 3,
-    "hash": "02ed2c75e8ffd0cfe4c5d2bb9864a5d1"
+    "hash": "2b5e0c4c912883af524f73a06c208515"
   },
   {
     "name": "נשים",
@@ -3117,7 +3117,7 @@
     "parent": "תלמוד בבלי/מחברי זמננו/אמרות אברהם - הגאון ר' אברהם זיסקינד",
     "size": "3.4 MB",
     "depth": 3,
-    "hash": "9d91500d37c47c1950aa0d788fdb3379"
+    "hash": "d5d8e39e31b797598c725bd4964e57f8"
   },
   {
     "name": "בבא בתרא",
@@ -4057,7 +4057,7 @@
     "parent": "תלמוד בבלי/מחברי זמננו/אמרות אברהם - הגאון ר' אברהם זיסקינד/נזיקין",
     "size": "1.7 MB",
     "depth": 4,
-    "hash": "35ca8b249fabf60bb0b969f75136adac"
+    "hash": "a05e29849cf72fe18146dae3961ea91f"
   },
   {
     "name": "מכות",
