@@ -107,7 +107,7 @@
     "parent": "",
     "size": "2.4 MB",
     "depth": 0,
-    "hash": "0de0a5a973a984e99a0b4b6fc7c8a412"
+    "hash": "27afbf3d3677aa3a04086f15679d7453"
   },
   {
     "name": "שו״ת",
@@ -125,9 +125,9 @@
     "zip": "folder_0060.zip",
     "label": "תלמוד בבלי",
     "parent": "",
-    "size": "925.7 MB",
+    "size": "925.9 MB",
     "depth": 0,
-    "hash": "41862086927c67475c13955fdaed44c0"
+    "hash": "810cfa2604490824459e259d946c90b3"
   },
   {
     "name": "תלמוד ירושלמי",
@@ -775,9 +775,9 @@
     "zip": "folder_0076.zip",
     "label": "מחברי זמננו",
     "parent": "תלמוד בבלי",
-    "size": "82.4 MB",
+    "size": "82.6 MB",
     "depth": 1,
-    "hash": "b7288d4587858b9a6d70d49c831b3357"
+    "hash": "d86c43c5217fb9078277f0cec33f5b6a"
   },
   {
     "name": "מערכות ועניינים",
