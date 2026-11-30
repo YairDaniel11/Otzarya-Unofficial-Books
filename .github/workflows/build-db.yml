@@ -43,6 +43,10 @@ on:
         description: 'פוסט הפורום בלבד: בלי בנייה, על גרסת ה-DB האחרונה שפורסמה (מומלץ יחד עם dry_run_post לבדיקה)'
         type: boolean
         default: false
+      test_only:
+        description: 'בנייה לבדיקה בלבד: אותה בנייה כמו בפרודקשן, אבל בלי לפרסם releases (db, db-v, db-steps), בלי מחיקות ובלי פוסט בפורום. ה-DB מועלה כארטיפקט של הריצה'
+        type: boolean
+        default: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -91,7 +95,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           START: ${{ inputs.start_version }}
-          FORCE: ${{ inputs.force }}
+          FORCE: ${{ inputs.force || inputs.test_only }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
@@ -471,11 +475,23 @@ jobs:
           fi
           echo "plain-asset $((SECONDS - t0))" >> "$RUNNER_TEMP/timings.txt"
 
+      # ---- מצב בדיקה: ה-DB כארטיפקט במקום release ----
+      - name: Upload test DB artifact
+        if: inputs.test_only == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-db-${{ needs.plan.outputs.version }}
+          path: ${{ env.WORK }}/new.db
+          retention-days: 3
+          compression-level: 1
+          if-no-files-found: error
+
       # ---- פרסום ----
       # make_latest=false: ה-Action הקיים ותוסף ההורדה מזהים את ההפצה שלהם לפי התג 'latest'
       # (gh release view latest / releases/tags/latest, ו-TAG=latest ב-send_update.py),
       # ו-DB לא אמור להפוך ל-"latest" של הריפו. אין prerelease.
       - name: Publish db-v release
+        if: inputs.test_only != true
         run: |
           set -euo pipefail
           t0=$SECONDS
@@ -507,6 +523,7 @@ jobs:
       # המניפסט חסר, ואחריו חלון שבו manifest ו-.sig אינם תואמים. אין סדר העלאה שמבטל זאת (גם חתימה
       # לפני מניפסט משאירה אי-התאמה). לקוח שפוגש את החלון דוחה את העדכון וינסה שוב בבדיקה הבאה.
       - name: Update rolling 'db' release (manifest only)
+        if: inputs.test_only != true
         run: |
           set -euo pipefail
           t0=$SECONDS
@@ -524,6 +541,7 @@ jobs:
       # גרסאות מאחור מוריד כמה צעדים קטנים במקום את המסד כולו. צעד כבד מחצי ממשקל ההורדה המלאה לא עולה.
       # כשל כאן לא מפיל את הפרסום: המסד והמניפסט הראשי כבר פורסמו.
       - name: Publish update step (db-steps)
+        if: inputs.test_only != true
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -548,6 +566,7 @@ jobs:
           gh release upload db-steps "$STEPS/steps-manifest.json" "$STEPS/steps-manifest.json.sig" --clobber
 
       - name: Smoke test published manifest
+        if: inputs.test_only != true
         run: |
           set -euo pipefail
           mkdir -p "$WORK/smoke"
@@ -566,7 +585,7 @@ jobs:
 
       # הנכס הרגיל: HEAD על הכתובת (בלי לעקוב אחרי ההפניה לאחסון); 302/200 = קיים
       - name: Smoke test plain DB asset
-        if: env.PLAIN_ASSET != ''
+        if: inputs.test_only != true && (env.PLAIN_ASSET != '')
         run: |
           set -euo pipefail
           URL="$DOWNLOAD_BASE/db-v$VERSION/$PLAIN_NAME"
@@ -581,6 +600,7 @@ jobs:
           exit 1
 
       - name: Prune old db-v releases (keep 3)
+        if: inputs.test_only != true
         run: |
           set -euo pipefail
           TAGS=$(gh release list --limit 200 --json tagName -q '.[].tagName' | tr '\n' ' ')
@@ -591,6 +611,7 @@ jobs:
       # פרסום שבועי בפורום (שרשור עדכוני ה-DB): רשימת השינויים מאז ה-DB הקודם, קישור להורדה והערה
       # למי שכבר מותקן אצלו המסד. כישלון בפרסום לא מכשיל את הבנייה (ה-DB כבר פורסם).
       - name: Post update to forum
+        if: inputs.test_only != true
         continue-on-error: true
         env:
           USER_NAME: ${{ secrets.USER_NAME }}
