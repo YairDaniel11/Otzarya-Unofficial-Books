@@ -47,6 +47,14 @@ on:
         description: 'בנייה לבדיקה בלבד: אותה בנייה כמו בפרודקשן, אבל בלי לפרסם releases (db, db-v, db-steps), בלי מחיקות ובלי פוסט בפורום. ה-DB מועלה כארטיפקט של הריצה'
         type: boolean
         default: false
+      release_notes:
+        description: 'הערות גרסה (הטקסט שמופיע בחלון העדכון באוצריא): מתווסף בראש ההערות האוטומטיות. ריק = רק האוטומטיות'
+        type: string
+        default: ''
+      full_update:
+        description: 'עדכון מלא בלבד: בלי דלתאות ובלי צעד עדכון (db-steps), כך שכל המשתמשים מורידים את המסד כולו. לשינוי שמחליף את כל המזהים'
+        type: boolean
+        default: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -402,6 +410,9 @@ jobs:
           echo "inject $((SECONDS - t0))" >> "$RUNNER_TEMP/timings.txt"
 
       - name: Pack (parts and deltas)
+        env:
+          NOTES_EXTRA: ${{ inputs.release_notes }}
+          FULL_UPDATE: ${{ inputs.full_update }}
         run: |
           set -euo pipefail
           t0=$SECONDS
@@ -414,10 +425,13 @@ jobs:
           python -X utf8 "$TOOLS_DIR/release_notes.py" --repo . --head "$GITHUB_SHA" --version "$VERSION" \
             ${PMAN:+--prev-manifest "$PMAN"} > "$NOTES_FILE" 2>/dev/null || true
           [ -s "$NOTES_FILE" ] || printf '%s\n' "$FALLBACK" > "$NOTES_FILE"
+          if [ -n "${NOTES_EXTRA:-}" ]; then
+            { printf '%s\n\n' "$NOTES_EXTRA"; cat "$NOTES_FILE"; } > "$NOTES_FILE.tmp" && mv "$NOTES_FILE.tmp" "$NOTES_FILE"
+          fi
           cat "$NOTES_FILE"
           ARGS=()
           mapfile -t PREVS < "$WORK/prev-list.txt"
-          [ "${#PREVS[@]}" -gt 0 ] && ARGS+=(--prev-dbs "${PREVS[@]}")
+          [ "${#PREVS[@]}" -gt 0 ] && [ "${FULL_UPDATE:-}" != "true" ] && ARGS+=(--prev-dbs "${PREVS[@]}")
           python -X utf8 "$TOOLS_DIR/release_db.py" pack --db "$WORK/new.db" --out "$WORK/out" \
             --url-prefix "$DOWNLOAD_BASE/db-v$VERSION" --notes "$NOTES_FILE" "${ARGS[@]}"
           ls -l "$WORK/out"
@@ -433,12 +447,14 @@ jobs:
 
       # אימות מלא: חתימה, חלקים, פענוח, והחלת כל דלתא על הבסיס שלה, מול ה-DB החדש
       - name: Verify
+        env:
+          FULL_UPDATE: ${{ inputs.full_update }}
         run: |
           set -euo pipefail
           t0=$SECONDS
           mapfile -t PREVS < "$WORK/prev-list.txt"
           ARGS=()
-          [ "${#PREVS[@]}" -gt 0 ] && ARGS+=(--prev-dbs "${PREVS[@]}")
+          [ "${#PREVS[@]}" -gt 0 ] && [ "${FULL_UPDATE:-}" != "true" ] && ARGS+=(--prev-dbs "${PREVS[@]}")
           python -X utf8 "$TOOLS_DIR/release_db.py" verify "$WORK/out/manifest.json" \
             --db "$WORK/new.db" --public-key "$PUB" --parts "$WORK/out" "${ARGS[@]}"
           echo "verify $((SECONDS - t0))" >> "$RUNNER_TEMP/timings.txt"
@@ -541,7 +557,7 @@ jobs:
       # גרסאות מאחור מוריד כמה צעדים קטנים במקום את המסד כולו. צעד כבד מחצי ממשקל ההורדה המלאה לא עולה.
       # כשל כאן לא מפיל את הפרסום: המסד והמניפסט הראשי כבר פורסמו.
       - name: Publish update step (db-steps)
-        if: inputs.test_only != true
+        if: inputs.test_only != true && inputs.full_update != true
         continue-on-error: true
         run: |
           set -euo pipefail
