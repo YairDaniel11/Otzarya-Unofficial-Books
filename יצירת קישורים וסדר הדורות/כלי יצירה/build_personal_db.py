@@ -485,6 +485,24 @@ def main():
             if not isinstance(e, dict) or 'path_2' not in e:
                 continue
             other = by_squashed.get(squash(os.path.splitext(os.path.basename(e['path_2']))[0]))
+            kind0 = str(e.get('Conection Type', e.get('Connection Type', ''))).strip().upper()
+            if other is None and kind0 in ('INLINE_LINKER', 'ציטוט בטקסט'):
+                # ציטוט בגוף הטקסט ליעד ברשמי: נכנס כקישור ברמת שורה (אין עמודות טווח תווים ב-external_link)
+                title2 = os.path.splitext(os.path.basename(e['path_2']))[0]
+                l1, l2 = int(e['line_index_1']) - 1, int(e['line_index_2']) - 1
+                if l1 < 0 or l2 < 0 or not official.db.execute(
+                        'SELECT 1 FROM book WHERE title=?', (title2,)).fetchone():
+                    stats['inline_unresolved'] += 1
+                    continue
+                key = (base_title, l1, title2, l2)
+                if key in json_seen:
+                    stats['json_dup_or_bad'] += 1
+                    continue
+                json_seen.add(key)
+                db.execute('INSERT INTO external_link VALUES (?,?,?,?,?,?,?)',
+                           (book_ids[base_title], l1, 'official', title2, e.get('heRef_2'), l2, 'REFERENCE'))
+                stats['inline_links'] += 1
+                continue
             if other is None:
                 stats['json_missing_book'] += 1
                 continue

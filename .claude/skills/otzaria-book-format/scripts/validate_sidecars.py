@@ -44,7 +44,8 @@ LATERAL_TYPES = {"reference", "quotation", "quotation_auto", "quotation_auto_tan
                  "mesorat_hashas", "mishnah_in_talmud", "related", "related_passage",
                  "allusion", "liturgy", "law", "summary", "sifrei_mitzvot", "essay",
                  "linker", "other", "none"}
-REFERENCE_TYPES = ORIENTED_REFERENCE_TYPES | LATERAL_TYPES
+INLINE_TYPES = {"inline_linker", "ציטוט_בטקסט"}  # ציטוט בגוף הטקסט (start/end), נקרא בייבוא של אוצריא
+REFERENCE_TYPES = ORIENTED_REFERENCE_TYPES | LATERAL_TYPES | INLINE_TYPES
 
 
 def _kt_ws(c: str) -> bool:
@@ -190,11 +191,11 @@ def check_links(path: Path, book: Path | None, target: Path | None,
                     err(f"{tag}: start={s} מעבר לאורך שורת המקור")
             if e is not None and isinstance(s, int) and isinstance(e, int) and e < s:
                 err(f"{tag}: end={e} קטן מ-start={s}")
-            if " אות " not in str(entry.get("heRef_2", "")):
+            if ctype not in INLINE_TYPES and " אות " not in str(entry.get("heRef_2", "")):
                 warn(f"{tag}: עוגן בלי ' אות X' ב-heRef_2 — לא תיווצר תווית לסמן")
 
         key = (entry.get("path_2"), entry.get("line_index_2"))
-        if prev_key and key != prev_key and key in seen:
+        if ctype not in INLINE_TYPES and prev_key and key != prev_key and key in seen:
             warn(f"{tag}: רשומות לאותה שורת יעד אינן רצופות — groupConsecutiveLinks יפצל אותן בתצוגה")
         seen.add(key)
         prev_key = key
