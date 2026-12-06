@@ -5,9 +5,9 @@
     "zip": "folder_0414.zip",
     "label": "בית שני",
     "parent": "",
-    "size": "650 KB",
+    "size": "616 KB",
     "depth": 0,
-    "hash": "ad11cf0449a548e3f7a9bcfc93f5c442"
+    "hash": "dbf729996a056df623ad919a268ad674"
   },
   {
     "name": "הלכה",
@@ -107,7 +107,7 @@
     "parent": "",
     "size": "2.4 MB",
     "depth": 0,
-    "hash": "8ed12c6e0a1a4f8a48cfc72353c447d5"
+    "hash": "bac4bd600a78125456bfe740757f5157"
   },
   {
     "name": "שו״ת",
@@ -165,9 +165,9 @@
     "zip": "folder_0725.zip",
     "label": "ספרים חיצונים",
     "parent": "בית שני",
-    "size": "449 KB",
+    "size": "415 KB",
     "depth": 1,
-    "hash": "3a8de68f24fdfc6fa848a174d814f544"
+    "hash": "7812dd270767fb519a99b994c1a5b81f"
   },
   {
     "name": "אחרונים",
