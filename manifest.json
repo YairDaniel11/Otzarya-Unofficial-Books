@@ -147,7 +147,7 @@
     "parent": "",
     "size": "53.5 MB",
     "depth": 0,
-    "hash": "4ff743d033febc2342236474fc5cbece"
+    "hash": "9e58cf53da44edbcd3072bbdeb22a4ef"
   },
   {
     "name": "יוסף בן מתתיהו",
@@ -897,7 +897,7 @@
     "parent": "תנ״ך",
     "size": "15.8 MB",
     "depth": 1,
-    "hash": "ad642536f9741bbb28841f524a49a62b"
+    "hash": "eb670de678b64ac8b3b0888027a6bc9b"
   },
   {
     "name": "תורה",
@@ -2797,7 +2797,7 @@
     "parent": "תנ״ך/ראשונים",
     "size": "8 KB",
     "depth": 2,
-    "hash": "d674a81ee6ed095773a49a70968d6ad7"
+    "hash": "2df86f66fa711c9ed86d2191e9361dd3"
   },
   {
     "name": "רבנו תם",
@@ -3928,6 +3928,16 @@
     "size": "76 KB",
     "depth": 3,
     "hash": "b851b456171782e551ef1e776067d36b"
+  },
+  {
+    "name": "נביאים",
+    "path": "תנ״ך/ראשונים/רבינו חננאל/נביאים",
+    "zip": "folder_0779.zip",
+    "label": "נביאים",
+    "parent": "תנ״ך/ראשונים/רבינו חננאל",
+    "size": "8 KB",
+    "depth": 3,
+    "hash": "d674a81ee6ed095773a49a70968d6ad7"
   },
   {
     "name": "כתובים",
