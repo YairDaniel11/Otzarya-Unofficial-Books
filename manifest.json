@@ -17,7 +17,7 @@
     "parent": "",
     "size": "65.9 MB",
     "depth": 0,
-    "hash": "96683920fead6a722f2247d03da59e55"
+    "hash": "cb809ba98a13c280d62424555e7ad8e1"
   },
   {
     "name": "חסידות",
@@ -45,9 +45,9 @@
     "zip": "folder_0415.zip",
     "label": "מחשבת ישראל",
     "parent": "",
-    "size": "10.6 MB",
+    "size": "11.5 MB",
     "depth": 0,
-    "hash": "0da180d27614b74451637192dae415f8"
+    "hash": "c7562ccdcdabaddd0b2e83efb211e84d"
   },
   {
     "name": "משנה",
@@ -65,9 +65,9 @@
     "zip": "folder_0057.zip",
     "label": "סדר התפילה",
     "parent": "",
-    "size": "4.3 MB",
+    "size": "4.4 MB",
     "depth": 0,
-    "hash": "2f083145edc496635cfbd703545181f8"
+    "hash": "24631824fd617368defe5ec6ec9d3eb3"
   },
   {
     "name": "ספרות עזר",
@@ -75,9 +75,9 @@
     "zip": "folder_0128.zip",
     "label": "ספרות עזר",
     "parent": "",
-    "size": "59.8 MB",
+    "size": "57.3 MB",
     "depth": 0,
-    "hash": "e2bf80436a6ee54bb05f8b64993e4a92"
+    "hash": "a93abeceffc16f554898359a6de3614a"
   },
   {
     "name": "ספרי מוסר",
@@ -85,9 +85,9 @@
     "zip": "folder_0058.zip",
     "label": "ספרי מוסר",
     "parent": "",
-    "size": "13.4 MB",
+    "size": "8.4 MB",
     "depth": 0,
-    "hash": "87e2f6d18d2b8e81f57aecb5ba3a799b"
+    "hash": "bc4292b73db1e09413b80fefe1b6ba32"
   },
   {
     "name": "קבלה",
@@ -95,9 +95,9 @@
     "zip": "folder_0601.zip",
     "label": "קבלה",
     "parent": "",
-    "size": "48.5 MB",
+    "size": "52.5 MB",
     "depth": 0,
-    "hash": "0f966a2a8add7398c5876eff13295e12"
+    "hash": "d49debdb4b041d04ba160936a55aa55c"
   },
   {
     "name": "קבצי קישורים וסדר הדורות",
@@ -107,7 +107,7 @@
     "parent": "",
     "size": "2.4 MB",
     "depth": 0,
-    "hash": "672ab0890c5e6d04d30b96f193ee0ec1"
+    "hash": "6e9525d110f56ffd49d85dbe070447e4"
   },
   {
     "name": "שו״ת",
@@ -117,7 +117,7 @@
     "parent": "",
     "size": "56.6 MB",
     "depth": 0,
-    "hash": "9a72b3febbe06d756fbfcc0bacf77c41"
+    "hash": "2306883e3eb7f55c308ea27b0c65060f"
   },
   {
     "name": "תלמוד בבלי",
@@ -125,9 +125,9 @@
     "zip": "folder_0060.zip",
     "label": "תלמוד בבלי",
     "parent": "",
-    "size": "926.1 MB",
+    "size": "925.5 MB",
     "depth": 0,
-    "hash": "40a9f87e3b37825f3acfe736b8fe3d62"
+    "hash": "d77d457b6284cf44670eb941fad44e99"
   },
   {
     "name": "תלמוד ירושלמי",
@@ -145,9 +145,9 @@
     "zip": "folder_0251.zip",
     "label": "תנ״ך",
     "parent": "",
-    "size": "53.5 MB",
+    "size": "53.4 MB",
     "depth": 0,
-    "hash": "9e58cf53da44edbcd3072bbdeb22a4ef"
+    "hash": "c377630d30f94f4a656e64691756cf57"
   },
   {
     "name": "יוסף בן מתתיהו",
@@ -177,7 +177,7 @@
     "parent": "הלכה",
     "size": "8.5 MB",
     "depth": 1,
-    "hash": "698ad1fd02775b30a6aa7d4090018087"
+    "hash": "2cd44d2aa54d9176b125eadc10118deb"
   },
   {
     "name": "מחברי זמננו",
@@ -365,9 +365,9 @@
     "zip": "folder_0524.zip",
     "label": "אחרונים",
     "parent": "מחשבת ישראל",
-    "size": "2.4 MB",
+    "size": "2.1 MB",
     "depth": 1,
-    "hash": "0867041abd54affecfd431a9ca9a79d0"
+    "hash": "6d4dbe52fd5325979588913207037cc1"
   },
   {
     "name": "מחברי זמננו",
@@ -375,9 +375,9 @@
     "zip": "folder_0708.zip",
     "label": "מחברי זמננו",
     "parent": "מחשבת ישראל",
-    "size": "5.9 MB",
+    "size": "6.7 MB",
     "depth": 1,
-    "hash": "14d3267362cd151228bd9edf9d5de366"
+    "hash": "7d94e7fdd6c5c7f40789da7937798330"
   },
   {
     "name": "ראשונים",
@@ -385,9 +385,9 @@
     "zip": "folder_0568.zip",
     "label": "ראשונים",
     "parent": "מחשבת ישראל",
-    "size": "2.3 MB",
+    "size": "2.7 MB",
     "depth": 1,
-    "hash": "b49f6a212f0d202fe91dbaa8a0e1f4f1"
+    "hash": "3e403500e1fe9955d5e23f3c00a492b0"
   },
   {
     "name": "מחברי זמננו",
@@ -415,9 +415,9 @@
     "zip": "folder_0068.zip",
     "label": "הגדה",
     "parent": "סדר התפילה",
-    "size": "971 KB",
+    "size": "1.1 MB",
     "depth": 1,
-    "hash": "8d73260b9c98cd6deea0c73b92e0996a"
+    "hash": "291992a0674853516bd4926b14b8a67d"
   },
   {
     "name": "חיבורים נוספים",
@@ -455,9 +455,9 @@
     "zip": "folder_0547.zip",
     "label": "אנציקלופדיות",
     "parent": "ספרות עזר",
-    "size": "50.6 MB",
+    "size": "47.5 MB",
     "depth": 1,
-    "hash": "721449e81fbcfa0e1823fbda7b923a49"
+    "hash": "6b96afc7280d671f7fa51bd77df99c0d"
   },
   {
     "name": "ביבליוגרפיה",
@@ -515,9 +515,9 @@
     "zip": "folder_0130.zip",
     "label": "תולדות עם ישראל",
     "parent": "ספרות עזר",
-    "size": "1.2 MB",
+    "size": "1.8 MB",
     "depth": 1,
-    "hash": "569b7bf2b713a5e0227c85ed3686f43a"
+    "hash": "06b98170d3c6b4b8746588aa52766778"
   },
   {
     "name": "אחרונים",
@@ -525,9 +525,9 @@
     "zip": "folder_0548.zip",
     "label": "אחרונים",
     "parent": "ספרי מוסר",
-    "size": "2.4 MB",
+    "size": "1.7 MB",
     "depth": 1,
-    "hash": "b7d8e0831480cfe013949dc538ba94fe"
+    "hash": "e107671f02e563ec1d60b6124ceb0030"
   },
   {
     "name": "מחברי זמננו",
@@ -670,6 +670,16 @@
     "hash": "46c955f25d4be9d536c9c49d57ee2315"
   },
   {
+    "name": "רבי יעקב אבוחצירא",
+    "path": "קבלה/רבי יעקב אבוחצירא",
+    "zip": "folder_0780.zip",
+    "label": "רבי יעקב אבוחצירא",
+    "parent": "קבלה",
+    "size": "4.3 MB",
+    "depth": 1,
+    "hash": "3e364b35a5bde4e3c1af8d129a85d974"
+  },
+  {
     "name": "רבי משה בן שם טוב די ליאון",
     "path": "קבלה/רבי משה בן שם טוב די ליאון",
     "zip": "folder_0643.zip",
@@ -697,7 +707,7 @@
     "parent": "קבצי קישורים וסדר הדורות",
     "size": "1.3 MB",
     "depth": 1,
-    "hash": "d3ad785c2927b3acf778c6e305745eb9"
+    "hash": "882b2c2073ee4774fc8b2634267d36dc"
   },
   {
     "name": "קישורים - קבצי קובץ (גדולים)",
@@ -735,9 +745,9 @@
     "zip": "folder_0139.zip",
     "label": "מחברי זמננו",
     "parent": "שו״ת",
-    "size": "27.0 MB",
+    "size": "27.4 MB",
     "depth": 1,
-    "hash": "2da2a9b75c004719210499a079a6e7af"
+    "hash": "5ca88af86d40846fbf832f240bd795fd"
   },
   {
     "name": "ראשונים",
@@ -745,9 +755,9 @@
     "zip": "folder_0140.zip",
     "label": "ראשונים",
     "parent": "שו״ת",
-    "size": "8.8 MB",
+    "size": "9.0 MB",
     "depth": 1,
-    "hash": "277fa46655ad3261f36822fe0e6be2c5"
+    "hash": "c9f60457fabb4c048ad7ed7c8ad34560"
   },
   {
     "name": "אחרונים",
@@ -755,9 +765,9 @@
     "zip": "folder_0075.zip",
     "label": "אחרונים",
     "parent": "תלמוד בבלי",
-    "size": "49.1 MB",
+    "size": "47.5 MB",
     "depth": 1,
-    "hash": "80598b5266b17f9602077ee8200df2b5"
+    "hash": "dc7f1a3db419af2f71320dc02c18a2a5"
   },
   {
     "name": "כללי הש״ס",
@@ -765,9 +775,9 @@
     "zip": "folder_0617.zip",
     "label": "כללי הש״ס",
     "parent": "תלמוד בבלי",
-    "size": "1.2 MB",
+    "size": "726 KB",
     "depth": 1,
-    "hash": "a6b3b70789beeb916ab3c0d326186eca"
+    "hash": "e96af5429765f142354afca1b56de3ab"
   },
   {
     "name": "מחברי זמננו",
@@ -777,7 +787,7 @@
     "parent": "תלמוד בבלי",
     "size": "82.8 MB",
     "depth": 1,
-    "hash": "8964090c653367ff084deaf69269dcb7"
+    "hash": "000c1386a6a6dd245ef470537fa84c03"
   },
   {
     "name": "מערכות ועניינים",
@@ -805,9 +815,9 @@
     "zip": "folder_0077.zip",
     "label": "ראשונים",
     "parent": "תלמוד בבלי",
-    "size": "302.3 MB",
+    "size": "303.8 MB",
     "depth": 1,
-    "hash": "533b41eeaf6a7f3a3b8a982bef3a325a"
+    "hash": "387f2a8c6d05fed25f9acf51dc753b7e"
   },
   {
     "name": "שס וגשל",
@@ -835,9 +845,9 @@
     "zip": "folder_0550.zip",
     "label": "אחרונים",
     "parent": "תנ״ך",
-    "size": "21.2 MB",
+    "size": "16.2 MB",
     "depth": 1,
-    "hash": "84f142dc67715c9066c4d968334ba17b"
+    "hash": "d472051a8cbbd91a2598176a84a35c25"
   },
   {
     "name": "דרשות ודרושים",
@@ -845,9 +855,9 @@
     "zip": "folder_0709.zip",
     "label": "דרשות ודרושים",
     "parent": "תנ״ך",
-    "size": "1.4 MB",
+    "size": "1.9 MB",
     "depth": 1,
-    "hash": "1673c1ec9a2c9cfe3dcccfa570d58623"
+    "hash": "192e9f2da46abb7656f7aebdfba7f36a"
   },
   {
     "name": "כתובים",
@@ -865,9 +875,9 @@
     "zip": "folder_0695.zip",
     "label": "מחברי זמננו",
     "parent": "תנ״ך",
-    "size": "9.9 MB",
+    "size": "13.8 MB",
     "depth": 1,
-    "hash": "e45cd28a6f8f548797b6bf06eaf43a3f"
+    "hash": "909a97420565b96277ffe8032bc34791"
   },
   {
     "name": "מסורה",
@@ -895,9 +905,9 @@
     "zip": "folder_0255.zip",
     "label": "ראשונים",
     "parent": "תנ״ך",
-    "size": "15.8 MB",
+    "size": "16.3 MB",
     "depth": 1,
-    "hash": "eb670de678b64ac8b3b0888027a6bc9b"
+    "hash": "99aba1240a80dccab17d75bd3e280bf0"
   },
   {
     "name": "תורה",
@@ -1185,9 +1195,9 @@
     "zip": "folder_0085.zip",
     "label": "מפרשים",
     "parent": "סדר התפילה/הגדה",
-    "size": "951 KB",
+    "size": "1.1 MB",
     "depth": 2,
-    "hash": "3724740efe4068b1a8b792644f75956c"
+    "hash": "cd7c62482248f5bca01c03df0f296c5d"
   },
   {
     "name": "אנציקלופדיה תלמודית",
@@ -1258,16 +1268,6 @@
     "size": "382 KB",
     "depth": 2,
     "hash": "40f3383c3129a290db7b96168268a54e"
-  },
-  {
-    "name": "ספרי רבי יעקב אביחצירא",
-    "path": "ספרי מוסר/אחרונים/ספרי רבי יעקב אביחצירא",
-    "zip": "folder_0712.zip",
-    "label": "ספרי רבי יעקב אביחצירא",
-    "parent": "ספרי מוסר/אחרונים",
-    "size": "191 KB",
-    "depth": 2,
-    "hash": "986dfdea1171124447feb56cc68fab6b"
   },
   {
     "name": "01",
@@ -1697,7 +1697,7 @@
     "parent": "קבצי קישורים וסדר הדורות/קישורים",
     "size": "97 KB",
     "depth": 2,
-    "hash": "375bdbf24a5f0bc0a8d6ab4d2bf974ac"
+    "hash": "9824d8ba1b914ba23e0c71e4e4fb9b19"
   },
   {
     "name": "14",
@@ -2227,7 +2227,7 @@
     "parent": "תלמוד בבלי/מחברי זמננו",
     "size": "1.5 MB",
     "depth": 2,
-    "hash": "64d27c13c8b3561e03039d43d09e82db"
+    "hash": "016151fe9df33707cf636adfad331604"
   },
   {
     "name": "שיעורי הגרח״פ ברמן",
@@ -2315,9 +2315,9 @@
     "zip": "folder_0620.zip",
     "label": "links",
     "parent": "תלמוד בבלי/ראשונים",
-    "size": "1 KB",
+    "size": "94 KB",
     "depth": 2,
-    "hash": "b2083267a35734d44ef2c11cc956487e"
+    "hash": "ab5a4936bb2a632a988db1d71b671951"
   },
   {
     "name": "בשיטת הקדמונים",
@@ -2610,6 +2610,16 @@
     "hash": "36c8bc777bdd52584b46629d14bc716c"
   },
   {
+    "name": "links",
+    "path": "תנ״ך/מחברי זמננו/links",
+    "zip": "folder_0781.zip",
+    "label": "links",
+    "parent": "תנ״ך/מחברי זמננו",
+    "size": "4 KB",
+    "depth": 2,
+    "hash": "e1ed50f562d268c54e613879611d11bf"
+  },
+  {
     "name": "מסורה גדולה",
     "path": "תנ״ך/מסורה/מסורה גדולה",
     "zip": "folder_0258.zip",
@@ -2638,6 +2648,16 @@
     "size": "925 KB",
     "depth": 2,
     "hash": "6c0d8b4b0b236ca6dab1c1f208b91a43"
+  },
+  {
+    "name": "links",
+    "path": "תנ״ך/ראשונים/links",
+    "zip": "folder_0782.zip",
+    "label": "links",
+    "parent": "תנ״ך/ראשונים",
+    "size": "10 KB",
+    "depth": 2,
+    "hash": "8134a695bbdcfbdb16ec2a14f799c7c8"
   },
   {
     "name": "מיוחס לרש״י",
