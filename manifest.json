@@ -5,9 +5,9 @@
     "zip": "folder_0414.zip",
     "label": "בית שני",
     "parent": "",
-    "size": "616 KB",
+    "size": "772 KB",
     "depth": 0,
-    "hash": "dbf729996a056df623ad919a268ad674"
+    "hash": "51cd880844f59033bbca8fe6e671ddef"
   },
   {
     "name": "הלכה",
@@ -35,9 +35,9 @@
     "zip": "folder_0201.zip",
     "label": "מדרש",
     "parent": "",
-    "size": "2.3 MB",
+    "size": "2.0 MB",
     "depth": 0,
-    "hash": "b4a9d2137be9fda05cc7c743d0b100cc"
+    "hash": "5a5dadd7323ecf382843be75bd1ddfb7"
   },
   {
     "name": "מחשבת ישראל",
@@ -107,7 +107,7 @@
     "parent": "",
     "size": "2.4 MB",
     "depth": 0,
-    "hash": "3863c28f8d93ff2fc4a1ad25d8ab551f"
+    "hash": "3cb5767042bb02c3f6cfe92d4df6d461"
   },
   {
     "name": "שו״ת",
@@ -120,14 +120,24 @@
     "hash": "2306883e3eb7f55c308ea27b0c65060f"
   },
   {
+    "name": "תוספתא",
+    "path": "תוספתא",
+    "zip": "folder_0783.zip",
+    "label": "תוספתא",
+    "parent": "",
+    "size": "505 KB",
+    "depth": 0,
+    "hash": "d29d8b49d015360c859ab40254b9b89b"
+  },
+  {
     "name": "תלמוד בבלי",
     "path": "תלמוד בבלי",
     "zip": "folder_0060.zip",
     "label": "תלמוד בבלי",
     "parent": "",
-    "size": "926.0 MB",
+    "size": "925.7 MB",
     "depth": 0,
-    "hash": "88765e292088977690d3bc6a9540bc5b"
+    "hash": "4ef45b905d3c4b6b18c92a157b61a86e"
   },
   {
     "name": "תלמוד ירושלמי",
@@ -165,9 +175,9 @@
     "zip": "folder_0725.zip",
     "label": "ספרים חיצונים",
     "parent": "בית שני",
-    "size": "415 KB",
+    "size": "571 KB",
     "depth": 1,
-    "hash": "7812dd270767fb519a99b994c1a5b81f"
+    "hash": "78f11cf9d12eb95ddc3bfe31aacdf2d1"
   },
   {
     "name": "אחרונים",
@@ -355,9 +365,9 @@
     "zip": "folder_0202.zip",
     "label": "אגדה",
     "parent": "מדרש",
-    "size": "2.3 MB",
+    "size": "2.0 MB",
     "depth": 1,
-    "hash": "33bd68b3b3922785a79d7bfa90432feb"
+    "hash": "fedb02a45ff94578234e0b4c5ff9d9cb"
   },
   {
     "name": "אחרונים",
@@ -707,7 +717,7 @@
     "parent": "קבצי קישורים וסדר הדורות",
     "size": "1.3 MB",
     "depth": 1,
-    "hash": "9ecbb742e947cd3e63118bade8adea39"
+    "hash": "3b554cef3430cc4583b613399f3c3f65"
   },
   {
     "name": "קישורים - קבצי קובץ (גדולים)",
@@ -760,14 +770,24 @@
     "hash": "c9f60457fabb4c048ad7ed7c8ad34560"
   },
   {
+    "name": "מחברי זמננו",
+    "path": "תוספתא/מחברי זמננו",
+    "zip": "folder_0784.zip",
+    "label": "מחברי זמננו",
+    "parent": "תוספתא",
+    "size": "505 KB",
+    "depth": 1,
+    "hash": "e66689dc9e995b8e95532a3a0aa46b7f"
+  },
+  {
     "name": "אחרונים",
     "path": "תלמוד בבלי/אחרונים",
     "zip": "folder_0075.zip",
     "label": "אחרונים",
     "parent": "תלמוד בבלי",
-    "size": "47.5 MB",
+    "size": "47.2 MB",
     "depth": 1,
-    "hash": "dc7f1a3db419af2f71320dc02c18a2a5"
+    "hash": "e6de672bd57eb271a8d180ef76497da8"
   },
   {
     "name": "כללי הש״ס",
@@ -1100,24 +1120,14 @@
     "hash": "cd05b6843913f1d84b35a0b504906d51"
   },
   {
-    "name": "בן סירא",
-    "path": "מדרש/אגדה/בן סירא",
-    "zip": "folder_0211.zip",
-    "label": "בן סירא",
-    "parent": "מדרש/אגדה",
-    "size": "156 KB",
-    "depth": 2,
-    "hash": "f617bc26042be8820eaad7afe0e326bf"
-  },
-  {
     "name": "תלמוד ומדרש",
     "path": "מדרש/אגדה/תלמוד ומדרש",
     "zip": "folder_0570.zip",
     "label": "תלמוד ומדרש",
     "parent": "מדרש/אגדה",
-    "size": "2.1 MB",
+    "size": "1.9 MB",
     "depth": 2,
-    "hash": "de1b8bedbea3e442d3d6141d049690f2"
+    "hash": "9bf9a61eb2ede9b55c398e9251df1e76"
   },
   {
     "name": "links",
@@ -1615,9 +1625,9 @@
     "zip": "folder_0457.zip",
     "label": "05",
     "parent": "קבצי קישורים וסדר הדורות/קישורים",
-    "size": "82 KB",
+    "size": "80 KB",
     "depth": 2,
-    "hash": "7d7e7cfc8144d60349c5289557760024"
+    "hash": "2a31e9fcba5e7891956c2609b11afdb3"
   },
   {
     "name": "06",
@@ -1740,6 +1750,16 @@
     "hash": "652d3c46385f0096208f75b015141935"
   },
   {
+    "name": "18",
+    "path": "קבצי קישורים וסדר הדורות/קישורים/18",
+    "zip": "folder_0785.zip",
+    "label": "18",
+    "parent": "קבצי קישורים וסדר הדורות/קישורים",
+    "size": "2 KB",
+    "depth": 2,
+    "hash": "ea250cf2816d5dfb1d47ce656a814ab9"
+  },
+  {
     "name": "מהרש״ם",
     "path": "שו״ת/אחרונים/מהרש״ם",
     "zip": "folder_0225.zip",
@@ -1815,9 +1835,9 @@
     "zip": "folder_0619.zip",
     "label": "links",
     "parent": "תלמוד בבלי/אחרונים",
-    "size": "1.5 MB",
+    "size": "1.4 MB",
     "depth": 2,
-    "hash": "b4e16251929e855017865a28def03ec0"
+    "hash": "c0bcd9ab423f2111ee79f7dd39406473"
   },
   {
     "name": "גידולי שמואל",
@@ -1828,16 +1848,6 @@
     "size": "712 KB",
     "depth": 2,
     "hash": "346f598e476dd1b8bef7236cac251b20"
-  },
-  {
-    "name": "דברי דוד",
-    "path": "תלמוד בבלי/אחרונים/דברי דוד",
-    "zip": "folder_0466.zip",
-    "label": "דברי דוד",
-    "parent": "תלמוד בבלי/אחרונים",
-    "size": "236 KB",
-    "depth": 2,
-    "hash": "045b725acc0bc031f8e9bf45095e4314"
   },
   {
     "name": "הרי בשמים",
