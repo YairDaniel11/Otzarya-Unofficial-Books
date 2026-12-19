@@ -9,6 +9,8 @@
 - קישורי <ספר>_links.json (פורמט אוצריא: line_index_1 בבסיס, path_2/line_index_2 במפרש) בין שני ספרים
   שבתיקייה עצמה נכנסים לאותה טבלה, עם targetSource = ה-library_id של המסד עצמו (למשל אנציקלופדיה תלמודית והערות עליה).
   היעד נפתר מול seforim.db המקומי (לקריאה בלבד): targetRef = heRef מדויק, ו-targetLineIndex כגיבוי.
+- גרסאות.csv (בשורש המאגר) נכנס לטבלה book_version_link: ספר הגרסה מוסתר מהעץ ומופיע בגרסאות של הספר הראשי
+  (אוצריא קוראת את הטבלה מהמסד, ראו docs/personal_databases.md שלה).
 """
 import argparse
 import csv
@@ -140,10 +142,50 @@ CREATE TABLE external_link (
   targetSource TEXT, targetTitle TEXT NOT NULL, targetRef TEXT,
   targetLineIndex INTEGER, connectionType TEXT);
 CREATE INDEX idx_external_link_source ON external_link(sourceBookId, sourceLineIndex);
+CREATE TABLE book_version_link (
+  versionBookId INTEGER NOT NULL, primarySource TEXT, primaryTitle TEXT NOT NULL,
+  primaryCategoryPath TEXT, versionTitle TEXT, versionNotes TEXT, priority REAL);
 """
 
 HEADING = re.compile(r'^<h([1-6])[^>]*>(.*?)</h\1>\s*$')
 TAGS = re.compile(r'<[^>]+>')
+
+
+def version_link_rows(rows, book_ids, library_id, official_has=None):
+    """שורות גרסאות.csv -> שורות book_version_link, ועוד מונים של שורות שדולגו.
+    ספר הגרסה חייב להיות במסד הזה. מקור_ראשי 'רשמי' -> 'official'; ריק -> הראשי נמצא במסד הזה ('db:<library_id>'),
+    ואם הוא לא שם השורה מדולגת (אוצריא ממילא משאירה ספר בעץ כשהראשי לא נמצא, אבל עדיף לא לכתוב שורה שבורה).
+    official_has: פונקציה (כותרת) -> האם קיים ברשמי; אם ניתנה, ראשי רשמי שלא נמצא נספר ב-primary_missing ונכתב בכל זאת."""
+    out, skipped = [], defaultdict(int)
+    for r in rows:
+        ver, prim = (r.get('גרסה') or '').strip(), (r.get('ראשי') or '').strip()
+        if not ver or not prim:
+            skipped['empty'] += 1
+            continue
+        if ver not in book_ids:
+            skipped['version_not_in_db'] += 1
+            continue
+        src = (r.get('מקור_ראשי') or '').strip()
+        if src in ('רשמי', 'official'):
+            source = 'official'
+            if official_has is not None and not official_has(prim):
+                skipped['primary_missing'] += 1
+        elif not src or src == 'מאגר':
+            if prim not in book_ids:
+                skipped['primary_not_in_db'] += 1
+                continue
+            source = 'db:' + library_id
+        else:
+            skipped['unknown_source'] += 1
+            continue
+        pr = (r.get('עדיפות') or '').strip()
+        try:
+            prio = float(pr) if pr else None
+        except ValueError:
+            prio = None
+        out.append((book_ids[ver], source, prim, (r.get('קטגוריית_ראשי') or '').strip() or None,
+                    (r.get('שם') or '').strip() or None, (r.get('הערות') or '').strip() or None, prio))
+    return out, dict(skipped)
 
 
 class LabelDedup:
@@ -268,6 +310,7 @@ def main():
     ap.add_argument('--display-name', default='מאגר ספרים לא רשמי (אוצריא)')
     ap.add_argument('--stable-from', help='DB קודם: ספרים/קטגוריות/מחברים קיימים שומרים id, חדשים בסוף')
     ap.add_argument('--root', default=ROOT, help='תיקיית ספרים (ברירת מחדל: ספרים של המאגר)')
+    ap.add_argument('--versions', help='קובץ גרסאות.csv (ברירת מחדל: בתיקייה שמעל תיקיית הספרים)')
     ap.add_argument('--dh-lines', action=argparse.BooleanOptionalAction, default=True,
                     help='קישור פירוש על הש"ס לשורת הגמרא לפי הד"ה המודגש (ברירת מחדל: פעיל; --no-dh-lines מכבה)')
     a = ap.parse_args()
@@ -527,6 +570,15 @@ def main():
                            (book_ids[src], sl, a.library_id, tgt, None, tl, k))
             stats['json_links'] += 1
     db.execute('UPDATE book SET hasSourceConnection=1 WHERE id IN (SELECT DISTINCT sourceBookId FROM external_link)')
+    versions_path = a.versions or os.path.join(os.path.dirname(root), 'גרסאות.csv')
+    if os.path.exists(versions_path):
+        with open(versions_path, encoding='utf-8-sig', newline='') as fh:
+            vrows, vskip = version_link_rows(list(csv.DictReader(fh)), book_ids, a.library_id,
+                                             lambda t: official.db.execute('SELECT 1 FROM book WHERE title=? LIMIT 1', (t,)).fetchone() is not None)
+        db.executemany('INSERT INTO book_version_link VALUES (?,?,?,?,?,?,?)', vrows)
+        stats['version_links'] = len(vrows)
+        for k, v in vskip.items():
+            stats['version_skipped_' + k] = v
     db.commit()
     db.execute('VACUUM')
     db.close()

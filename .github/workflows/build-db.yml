@@ -157,7 +157,7 @@ jobs:
           # טביעת אצבע של הקלט: עץ git של 'ספרים', ה-DB הרשמי, כלי הבנייה, ה-helpers וקובץ ה-workflow
           TOOLS="$TOOLS_DIR"
           FP=$( { git rev-parse "HEAD:ספרים"; echo "$OFFICIAL_TAG"; \
-                  sha256sum "$TOOLS/build_personal_db.py" "$TOOLS/compress_personal_db.py" "$TOOLS/release_db.py" "$TOOLS/zstd_dict_32768.bin"                           .github/scripts/db_release_helpers.py .github/workflows/build-db.yml; } \
+                  sha256sum "$TOOLS/build_personal_db.py" "$TOOLS/compress_personal_db.py" "$TOOLS/release_db.py" "$TOOLS/zstd_dict_32768.bin"                           .github/scripts/db_release_helpers.py גרסאות.csv .github/workflows/build-db.yml; } \
                 | sha256sum | cut -d' ' -f1)
 
           SKIP=false
@@ -265,6 +265,7 @@ jobs:
           python -X utf8 -m unittest discover -s .github/scripts -p "test_post_db_update.py" -v
           (cd "$TOOLS_DIR" && python -X utf8 -m unittest test_release_db)
           (cd "$TOOLS_DIR" && python -X utf8 -m unittest test_dedup_links)
+          (cd "$TOOLS_DIR" && python -X utf8 -m unittest test_version_links)
 
       # ---- מפתח חתימה ----
       - name: Prepare signing key
