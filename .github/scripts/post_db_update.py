@@ -121,6 +121,10 @@ def main():
 
     import send_update as su
     su.TOPIC_ID = topic
+    # בפרסום השבועי נותנים לפורום זמן להתאושש: ששה נסיונות, כ-15 דקות המתנה בסך הכול (ברירת המחדל: חמישה, כ-3.5 דקות).
+    # נפילה ארוכה יותר מטופלת בניסיון חוזר אוטומטי של ה-workflow (post_only).
+    su.MAX_ATTEMPTS = 6
+    su.RETRY_DELAYS = [30, 60, 120, 240, 480]
 
     before = prev_sha_from_manifest(os.environ.get("PREV_MANIFEST"))
     changes = ""

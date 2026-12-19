@@ -43,6 +43,10 @@ on:
         description: 'פוסט הפורום בלבד: בלי בנייה, על גרסת ה-DB האחרונה שפורסמה (מומלץ יחד עם dry_run_post לבדיקה)'
         type: boolean
         default: false
+      post_delay_minutes:
+        description: 'עם post_only: כמה דקות להמתין לפני הפרסום (משמש את הניסיון החוזר האוטומטי אחרי תקלת רשת בפורום)'
+        type: string
+        default: '0'
       test_only:
         description: 'בנייה לבדיקה בלבד: אותה בנייה כמו בפרודקשן, אבל בלי לפרסם releases (db, db-v, db-steps), בלי מחיקות ובלי פוסט בפורום. ה-DB מועלה כארטיפקט של הריצה'
         type: boolean
@@ -68,6 +72,7 @@ env:
 
 permissions:
   contents: write
+  actions: write   # שלב הניסיון החוזר של פוסט הפורום מפעיל את ה-workflow הזה (post_only)
 
 # ריצה אחת בכל פעם (קבוצה נפרדת מ-zip-release: אחרת ריצה ממתינה אחת של ה-DB
 # הייתה מוחלפת בריצה של ה-Action הקיים ונופלת)
@@ -628,6 +633,7 @@ jobs:
       # פרסום שבועי בפורום (שרשור עדכוני ה-DB): רשימת השינויים מאז ה-DB הקודם, קישור להורדה והערה
       # למי שכבר מותקן אצלו המסד. כישלון בפרסום לא מכשיל את הבנייה (ה-DB כבר פורסם).
       - name: Post update to forum
+        id: forumpost
         if: inputs.test_only != true
         continue-on-error: true
         env:
@@ -642,6 +648,23 @@ jobs:
           export PREV_MANIFEST="$PMAN"
           python -m pip install -q requests
           python -X utf8 .github/scripts/post_db_update.py
+
+      # הפורום לא ענה (תקלת רשת רגעית או נפילה): הריצה נראית ירוקה בגלל continue-on-error, ולכן מסמנים את
+      # הכישלון בבירור (אזהרה + סיכום הריצה) ומתזמנים ניסיון חוזר אחד אחרי שעה (post_only על אותו DB).
+      # אם גם הוא נכשל, הריצה שלו נכשלת (אדומה). בהרצת dry_run_post אין מה לנסות שוב.
+      - name: Forum post failed - retry later
+        if: steps.forumpost.outcome == 'failure' && inputs.dry_run_post != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "::warning title=הפוסט בפורום לא פורסם::הפורום לא ענה. מתוזמן ניסיון חוזר אוטומטי בעוד שעה (post_only)."
+          {
+            echo "## ⚠️ הפוסט בפורום לא פורסם"
+            echo "ה-DB פורסם בהצלחה, אבל הפורום לא ענה. מתוזמן ניסיון חוזר אוטומטי בעוד שעה (הרצת post_only)."
+            echo "אם גם הוא ייכשל: Actions, Build Otzaria DB, Run workflow עם post_only."
+          } >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run build-db.yml --ref "$GITHUB_REF_NAME" -f post_only=true -f post_delay_minutes=60 \
+            || echo "::warning::לא הצלחתי לתזמן ניסיון חוזר; להריץ ידנית עם post_only"
 
       - name: Upload forum post preview
         if: always() && inputs.dry_run_post == true
@@ -668,10 +691,19 @@ jobs:
   post-only:
     if: github.repository == 'YairDaniel11/Otzarya-Unofficial-Books' && inputs.post_only == true
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 150
     permissions:
       contents: read
     steps:
+      - name: Wait before posting
+        if: inputs.post_delay_minutes != '' && inputs.post_delay_minutes != '0'
+        env:
+          DELAY: ${{ inputs.post_delay_minutes }}
+        run: |
+          case "$DELAY" in (*[!0-9]*) echo "::error::post_delay_minutes חייב להיות מספר"; exit 1;; esac
+          [ "$DELAY" -le 120 ] || DELAY=120
+          echo "ממתין $DELAY דקות לפני הפרסום"
+          sleep $((DELAY * 60))
       - name: Checkout (היסטוריה מלאה, בלי LFS)
         uses: actions/checkout@v4
         with:
