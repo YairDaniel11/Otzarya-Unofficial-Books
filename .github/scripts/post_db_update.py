@@ -39,6 +39,24 @@ def prev_sha_from_manifest(path):
     return found[-1] if found else ""
 
 
+def sha_from_release(repo, since):
+    """הקומיט של הגרסה db-v<since> (מה-manifest שבהוצאה שלה), או '' אם לא נמצא."""
+    import tempfile
+    import urllib.request
+    url = f"https://github.com/{repo}/releases/download/db-v{since}/manifest.json"
+    try:
+        with urllib.request.urlopen(url, timeout=60) as r, tempfile.NamedTemporaryFile(delete=False, suffix=".json") as f:
+            f.write(r.read())
+            tmp = f.name
+    except OSError as e:
+        print(f"::warning::לא הצלחתי להוריד את ה-manifest של גרסה {since}: {e}")
+        return ""
+    try:
+        return prev_sha_from_manifest(tmp)
+    finally:
+        os.unlink(tmp)
+
+
 def build_footer(repo, version, plain_name):
     release_url = f"https://github.com/{repo}/releases/tag/db-v{version}"
     if plain_name:
@@ -53,8 +71,10 @@ def build_footer(repo, version, plain_name):
             '**פוסט זה נכתב ע"י בוט**')
 
 
-def build_message(changes_text, version):
+def build_message(changes_text, version, since=""):
     head = f"**עדכון מסד הנתונים האישי - גרסה {version}**\n\n"
+    if since:
+        head += f"_הפוסט כולל את כל השינויים מאז גרסה {since} (הפוסט של הגרסאות שבין לבין לא פורסם בפורום)._\n\n"
     if not changes_text or NO_CHANGES in changes_text:
         body = "בגרסה זו עודכנו הקישורים, סדר הספרים או נתוני המסד (בלי שינויים ישירים בקובצי הספרים)."
     else:
@@ -127,6 +147,15 @@ def main():
     su.RETRY_DELAYS = [30, 60, 120, 240, 480]
 
     before = prev_sha_from_manifest(os.environ.get("PREV_MANIFEST"))
+    # POST_SINCE_VERSION: רשימת השינויים מחושבת מאז גרסה מוקדמת יותר (כשהפוסט של גרסאות קודמות לא פורסם)
+    since = (os.environ.get("POST_SINCE_VERSION") or "").strip()
+    if since:
+        since_sha = sha_from_release(repo, since)
+        if since_sha:
+            before = since_sha
+        else:
+            print(f"::warning::לא נמצא קומיט לגרסה {since}; הרשימה תחושב מאז הגרסה הקודמת")
+            since = ""
     changes = ""
     if before:
         os.environ["BEFORE_SHA"] = before
@@ -139,7 +168,7 @@ def main():
         print("::notice::אין קומיט קודם ב-manifest; הפוסט יפורסם בלי רשימת שינויים")
 
     footer = build_footer(repo, version, (os.environ.get("PLAIN_NAME") or "").strip())
-    text = build_message(changes, version)
+    text = build_message(changes, version, since)
     parts = su.split_post(text, su.MAX_POST_CHARS - len(footer) - 100)
     posts = []
     for i, part in enumerate(parts, 1):

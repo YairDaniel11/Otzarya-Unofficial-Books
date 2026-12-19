@@ -43,6 +43,10 @@ on:
         description: 'פוסט הפורום בלבד: בלי בנייה, על גרסת ה-DB האחרונה שפורסמה (מומלץ יחד עם dry_run_post לבדיקה)'
         type: boolean
         default: false
+      post_since_version:
+        description: 'פוסט הפורום: לחשב את רשימת השינויים מאז גרסה זו (מספר, למשל 56) ולא מאז הגרסה הקודמת. לשימוש כשהפוסט של גרסה אחת או יותר לא פורסם'
+        type: string
+        default: ''
       post_delay_minutes:
         description: 'עם post_only: כמה דקות להמתין לפני הפרסום (משמש את הניסיון החוזר האוטומטי אחרי תקלת רשת בפורום)'
         type: string
@@ -641,6 +645,7 @@ jobs:
           PASSWORD: ${{ secrets.PASSWORD }}
           DB_TOPIC_ID: '3050'
           DRY_RUN: ${{ inputs.dry_run_post }}
+          POST_SINCE_VERSION: ${{ inputs.post_since_version }}
           POST_PREVIEW_FILE: ${{ runner.temp }}/forum-post-preview.txt
         run: |
           set -euo pipefail
@@ -721,6 +726,7 @@ jobs:
           PASSWORD: ${{ secrets.PASSWORD }}
           DB_TOPIC_ID: '3050'
           DRY_RUN: ${{ inputs.dry_run_post }}
+          POST_SINCE_VERSION: ${{ inputs.post_since_version }}
           POST_PREVIEW_FILE: ${{ runner.temp }}/forum-post-preview.txt
         run: |
           python -m pip install -q requests
